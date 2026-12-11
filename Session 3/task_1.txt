@@ -1,0 +1,41 @@
+USE kirana_db;
+
+# First product
+INSERT INTO products
+(product_id, product_name, category, unit_price, stock_qty, expiry_date, supplier_id)
+VALUES
+(1, 'Tata Salt', 'Grocery', 25.00, 100, '2027-06-15', 1);
+
+
+# Insert remaining 24 products
+INSERT INTO products
+(product_id, product_name, category, unit_price, stock_qty, expiry_date, supplier_id)
+VALUES
+(2, 'Fortune Oil', 'Oils', 180.00, 50, '2027-08-10', 2),
+(3, 'Aashirvaad Atta', 'Grocery', 250.00, 80, '2027-09-15', 3),
+(4, 'Sugar', 'Grocery', 45.00, 120, '2025-05-10', 1),
+(5, 'Red Label Tea', 'Beverages', 150.00, 60, '2027-04-20', 4),
+(6, 'Maggi', 'Snacks', 14.00, 0, '2027-03-15', 5),
+(7, 'Parle-G', 'Snacks', 10.00, 200, '2027-02-10', 6),
+(8, 'Surf Excel', 'Household', 120.00, 40, '2027-10-15', 2),
+(9, 'Groundnut Oil', 'Oils', 220.00, 30, '2027-07-20', 3),
+(10, 'Coffee', 'Beverages', 280.00, 25, '2025-08-10', 4),
+(11, 'Moong Dal', 'Grocery', 110.00, 70, '2027-05-15', 5),
+(12, 'Toor Dal', 'Grocery', 140.00, 90, '2027-06-20', 6),
+(13, 'Coconut Oil', 'Oils', 160.00, 45, '2027-09-10', 1),
+(14, 'Good Day Biscuits', 'Snacks', 30.00, 0, '2027-01-15', 2),
+(15, 'Dishwash Bar', 'Household', 35.00, 100, '2025-11-20', 3),
+(16, 'Ketchup', 'Grocery', 85.00, 55, '2027-08-15', 4),
+(17, 'Mustard Oil', 'Oils', 190.00, 65, '2027-10-10', 5),
+(18, 'Nescafe', 'Beverages', 350.00, 35, '2027-04-15', 6),
+(19, 'Basmati Rice', 'Grocery', 180.00, 110, '2027-07-10', 1),
+(20, 'Chocolate', 'Snacks', 40.00, 150, '2027-03-20', 2),
+(21, 'Handwash', 'Household', 95.00, 0, '2027-11-15', 3),
+(22, 'Sunflower Oil', 'Oils', 175.00, 85, '2027-12-10', 4),
+(23, 'Cornflakes', 'Beverages', 200.00, 40, '2025-12-15', 5),
+(24, 'Washing Powder', 'Household', 130.00, 75, '2027-05-20', 6),
+(25, 'Chana Dal', 'Grocery', 90.00, 95, '2027-06-10', 1);
+
+
+# Confirm product count
+SELECT COUNT(*) FROM products;

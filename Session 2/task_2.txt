@@ -1,0 +1,9 @@
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(60) NOT NULL,
+    category VARCHAR(30),
+    unit_price DECIMAL(8,2),
+    stock_qty INT,
+    expiry_date DATE,
+    supplier_id INT
+);

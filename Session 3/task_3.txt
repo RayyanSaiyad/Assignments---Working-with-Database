@@ -1,0 +1,25 @@
+# Update 1: Increase Oils prices by 8%
+SELECT * FROM products
+WHERE category = 'Oils';
+
+UPDATE products
+SET unit_price = unit_price * 1.08
+WHERE category = 'Oils';
+
+
+# Update 2: Set zero stock to 100
+SELECT * FROM products
+WHERE stock_qty = 0;
+
+UPDATE products
+SET stock_qty = 100
+WHERE stock_qty = 0;
+
+
+# Update 3: Change supplier city
+SELECT * FROM suppliers
+WHERE supplier_id = 3;
+
+UPDATE suppliers
+SET city = 'Gandhinagar'
+WHERE supplier_id = 3;

@@ -1,0 +1,28 @@
+# Failed Attempt 1: Missing comma
+# CREATE TABLE suppliers (
+#     supplier_id INT PRIMARY KEY
+#     supplier_name VARCHAR(60) NOT NULL,
+#     city VARCHAR(40),
+#     credit_days INT,
+#     last_delivery_date DATE
+# );
+# Error: You have an error in your SQL syntax
+
+# Failed Attempt 2: Misspelled data type
+# CREATE TABLE suppliers (
+#     supplier_id INT PRIMARY KEY,
+#     supplier_name VARCHR(60) NOT NULL,
+#     city VARCHAR(40),
+#     credit_days INT,
+#     last_delivery_date DATE
+# );
+# Error: Unknown data type 'VARCHR'
+
+# Working version
+CREATE TABLE suppliers (
+    supplier_id INT PRIMARY KEY,
+    supplier_name VARCHAR(60) NOT NULL,
+    city VARCHAR(40),
+    credit_days INT,
+    last_delivery_date DATE
+);

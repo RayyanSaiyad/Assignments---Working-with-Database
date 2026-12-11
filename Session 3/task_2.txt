@@ -1,0 +1,13 @@
+INSERT INTO suppliers
+(supplier_id, supplier_name, city, credit_days, last_delivery_date)
+VALUES
+(1, 'Shree Traders', 'Ahmedabad', 15, '2026-01-15'),
+(2, 'Patel Distributors', 'Surat', 30, '2026-02-10'),
+(3, 'National Suppliers', 'Vadodara', 20, '2026-03-05'),
+(4, 'Royal Agencies', 'Rajkot', 45, '2026-04-12'),
+(5, 'Gujarat Wholesale', 'Anand', 10, '2026-05-20'),
+(6, 'Prime Traders', 'Ahmedabad', 0, '2026-06-15');
+
+
+# Confirm supplier count
+SELECT COUNT(*) FROM suppliers;

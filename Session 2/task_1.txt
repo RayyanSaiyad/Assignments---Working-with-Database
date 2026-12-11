@@ -1,0 +1,7 @@
+# Setup of Database!
+
+CREATE DATABASE kirana_db;
+
+SHOW DATABASES;
+
+USE kirana_db;
