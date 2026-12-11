@@ -1,0 +1,9 @@
+USE fest_db;
+
+SELECT
+    s.student_name AS student,
+    ref.student_name AS referred_by_name
+FROM students s
+INNER JOIN students ref
+    ON s.referred_by = ref.student_id
+WHERE s.referred_by IS NOT NULL;

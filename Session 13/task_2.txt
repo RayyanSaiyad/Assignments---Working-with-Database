@@ -1,0 +1,14 @@
+USE auto_db;
+
+SELECT
+    trip_id,
+    distance_km,
+    fare_inr,
+    ROUND(AVG(fare_inr) OVER (), 2) AS avg_fare_all,
+    ROUND(
+        fare_inr - AVG(fare_inr) OVER (),
+        2
+    ) AS diff_from_avg
+FROM trips
+ORDER BY fare_inr DESC, trip_id
+LIMIT 20;

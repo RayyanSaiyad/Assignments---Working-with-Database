@@ -1,0 +1,23 @@
+# 10 most expensive orders
+
+SELECT order_id, customer_name, price_inr
+FROM tiffin_orders
+ORDER BY price_inr DESC
+LIMIT 10;
+
+
+# 5 fastest deliveries among 5-star rated orders
+
+SELECT order_id, customer_name, delivery_minutes, rating
+FROM tiffin_orders
+WHERE rating = 5
+ORDER BY delivery_minutes ASC
+LIMIT 5;
+
+
+# 5 most recent orders
+
+SELECT order_id, customer_name, order_date
+FROM tiffin_orders
+ORDER BY order_date DESC
+LIMIT 5;

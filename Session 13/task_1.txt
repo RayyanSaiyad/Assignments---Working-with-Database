@@ -1,0 +1,56 @@
+DROP DATABASE IF EXISTS auto_db;
+CREATE DATABASE auto_db;
+USE auto_db;
+
+CREATE TABLE drivers (
+    driver_id INT PRIMARY KEY,
+    driver_name VARCHAR(50),
+    city VARCHAR(30)
+);
+
+CREATE TABLE trips (
+    trip_id INT PRIMARY KEY,
+    driver_id INT,
+    trip_date DATE,
+    distance_km INT,
+    fare_inr DECIMAL(10,2),
+    FOREIGN KEY (driver_id) REFERENCES drivers(driver_id)
+);
+
+# Generate 30 drivers
+INSERT INTO drivers (driver_id, driver_name, city)
+WITH RECURSIVE driver_numbers AS (
+    SELECT 1 AS n
+    UNION ALL
+    SELECT n + 1 FROM driver_numbers WHERE n < 30
+)
+SELECT
+    n,
+    CONCAT('Driver_', LPAD(n, 2, '0')),
+    CASE
+        WHEN n <= 8 THEN 'Ahmedabad'
+        WHEN n <= 16 THEN 'Surat'
+        WHEN n <= 23 THEN 'Vadodara'
+        ELSE 'Rajkot'
+    END
+FROM driver_numbers;
+
+# Generate 900 trips
+INSERT INTO trips
+(trip_id, driver_id, trip_date, distance_km, fare_inr)
+WITH RECURSIVE trip_numbers AS (
+    SELECT 1 AS n
+    UNION ALL
+    SELECT n + 1 FROM trip_numbers WHERE n < 900
+)
+SELECT
+    n,
+    MOD(n - 1, 30) + 1,
+    DATE_ADD('2026-01-01', INTERVAL MOD(n - 1, 90) DAY),
+    MOD(n * 17 + 7, 25) + 1,
+    (MOD(n * 17 + 7, 25) + 1) * 14 + 30
+FROM trip_numbers;
+
+# Verify data
+SELECT COUNT(*) AS total_drivers FROM drivers;
+SELECT COUNT(*) AS total_trips FROM trips;

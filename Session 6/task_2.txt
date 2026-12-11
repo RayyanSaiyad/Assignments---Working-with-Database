@@ -1,0 +1,8 @@
+# Sort by area, meal type and delivery time
+
+SELECT area, meal_type, delivery_minutes, order_id
+FROM tiffin_orders
+ORDER BY
+    area ASC,
+    meal_type ASC,
+    delivery_minutes DESC;

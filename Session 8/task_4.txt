@@ -1,0 +1,11 @@
+# February 2026 area-wise revenue report
+# Revenue threshold: 5000
+SELECT
+    area,
+    COUNT(*) AS orders,
+    SUM(quantity * price_inr) AS revenue_inr
+FROM tiffin_orders
+WHERE order_date BETWEEN '2026-02-01' AND '2026-02-28'
+GROUP BY area
+HAVING SUM(quantity * price_inr) > 5000
+ORDER BY revenue_inr DESC;

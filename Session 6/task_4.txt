@@ -1,0 +1,13 @@
+# Top 10 highest-priced orders
+
+SELECT
+    order_id,
+    customer_name,
+    area,
+    meal_type,
+    price_inr AS top_price_inr
+FROM tiffin_orders
+ORDER BY
+    price_inr DESC,
+    order_id ASC
+LIMIT 10;

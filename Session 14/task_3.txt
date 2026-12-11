@@ -1,0 +1,21 @@
+USE auto_db;
+
+WITH daily AS (
+    SELECT
+        trip_date,
+        SUM(fare_inr) AS total_fare_inr
+    FROM trips
+    GROUP BY trip_date
+)
+SELECT
+    trip_date,
+    total_fare_inr,
+    SUM(total_fare_inr) OVER (
+        ORDER BY trip_date
+    ) AS cumulative_fare_inr
+FROM daily
+ORDER BY trip_date;
+
+SELECT
+    SUM(fare_inr) AS total_trips_fare
+FROM trips;

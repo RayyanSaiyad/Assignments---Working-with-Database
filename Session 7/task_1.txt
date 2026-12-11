@@ -1,0 +1,16 @@
+USE tiffin_db;
+
+# Check orders with delivery above 60 minutes
+SELECT *
+FROM tiffin_orders
+WHERE delivery_minutes > 60;
+
+# Make their ratings NULL
+UPDATE tiffin_orders
+SET rating = NULL
+WHERE delivery_minutes > 60;
+
+SELECT
+    COUNT(*) AS total_orders,
+    COUNT(rating) AS rated_orders
+FROM tiffin_orders;

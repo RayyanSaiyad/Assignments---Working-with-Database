@@ -1,0 +1,41 @@
+
+WITH driver_totals AS (
+    # Calculate total fare earned by each driver
+    SELECT
+        d.driver_id,
+        d.driver_name,
+        d.city,
+        SUM(t.fare_inr) AS total_fare
+    FROM drivers d
+    INNER JOIN trips t
+        ON d.driver_id = t.driver_id
+    GROUP BY
+        d.driver_id,
+        d.driver_name,
+        d.city
+),
+
+ranked_drivers AS (
+    # Rank drivers separately within each city
+    SELECT
+        driver_id,
+        driver_name,
+        city,
+        total_fare,
+        ROW_NUMBER() OVER (
+            PARTITION BY city
+            ORDER BY total_fare DESC
+        ) AS row_num
+    FROM driver_totals
+)
+
+# Display the top 3 drivers from each city
+SELECT
+    driver_id,
+    driver_name,
+    city,
+    total_fare,
+    row_num
+FROM ranked_drivers
+WHERE row_num <= 3
+ORDER BY city, row_num;

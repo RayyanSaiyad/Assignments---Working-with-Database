@@ -1,0 +1,10 @@
+USE tiffin_db;
+
+SELECT
+    area,
+    COUNT(*) AS orders,
+    SUM(quantity * price_inr) AS revenue_inr,
+    ROUND(AVG(rating), 2) AS avg_rating
+FROM tiffin_orders
+GROUP BY area
+ORDER BY revenue_inr DESC;

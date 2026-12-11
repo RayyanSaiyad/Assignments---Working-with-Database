@@ -1,0 +1,15 @@
+SELECT
+    f.flat_id,
+    f.tower,
+    f.bhk
+FROM flats f
+WHERE f.flat_id IN (
+    SELECT flat_id
+    FROM meter_readings
+    GROUP BY flat_id
+    HAVING SUM(bill_inr) > (
+        SELECT
+            SUM(bill_inr) / COUNT(DISTINCT flat_id)
+        FROM meter_readings
+    )
+);

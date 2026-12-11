@@ -1,0 +1,9 @@
+SELECT
+    area,
+    meal_type,
+    COUNT(*) AS orders,
+    SUM(quantity) AS total_quantity,
+    ROUND(AVG(delivery_minutes), 1) AS avg_delivery_minutes
+FROM tiffin_orders
+GROUP BY area, meal_type
+ORDER BY area ASC, meal_type ASC;

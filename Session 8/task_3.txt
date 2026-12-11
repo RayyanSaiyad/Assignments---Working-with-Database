@@ -1,0 +1,10 @@
+# Areas with at least 30 orders and average delivery above 40 minutes
+# Final thresholds: 30 orders, 40 minutes
+SELECT
+    area,
+    COUNT(*) AS total_orders,
+    ROUND(AVG(delivery_minutes), 1) AS avg_delivery_minutes
+FROM tiffin_orders
+GROUP BY area
+HAVING COUNT(*) >= 30
+AND AVG(delivery_minutes) > 40;

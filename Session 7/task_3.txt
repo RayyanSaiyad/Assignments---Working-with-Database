@@ -1,0 +1,8 @@
+# Overall business KPIs
+
+SELECT
+    SUM(quantity * price_inr) AS revenue_inr,
+    ROUND(AVG(price_inr), 2) AS avg_price_inr,
+    MIN(delivery_minutes) AS fastest_min,
+    MAX(delivery_minutes) AS slowest_min
+FROM tiffin_orders;

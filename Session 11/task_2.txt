@@ -1,0 +1,13 @@
+USE society_db;
+
+SELECT
+    reading_id,
+    flat_id,
+    reading_month,
+    units_kwh,
+    bill_inr
+FROM meter_readings
+WHERE units_kwh > (
+    SELECT AVG(units_kwh)
+    FROM meter_readings
+);

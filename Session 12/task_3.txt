@@ -1,0 +1,18 @@
+WITH RECURSIVE months AS (
+    SELECT 1 AS month_no
+
+    UNION ALL
+
+    SELECT month_no + 1
+    FROM months
+    WHERE month_no < 12
+)
+SELECT
+    m.month_no,
+    COALESCE(SUM(r.units_kwh), 0) AS total_units,
+    COALESCE(SUM(r.bill_inr), 0) AS total_bill
+FROM months m
+LEFT JOIN meter_readings r
+    ON m.month_no = EXTRACT(MONTH FROM r.reading_month)
+GROUP BY m.month_no
+ORDER BY m.month_no;

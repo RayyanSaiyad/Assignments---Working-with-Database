@@ -1,0 +1,22 @@
+WITH tower_totals AS (
+    SELECT
+        f.tower,
+        SUM(m.units_kwh) AS tower_units
+    FROM flats f
+    INNER JOIN meter_readings m
+        ON f.flat_id = m.flat_id
+    GROUP BY f.tower
+),
+grand_total AS (
+    SELECT SUM(units_kwh) AS total_units
+    FROM meter_readings
+)
+SELECT
+    t.tower,
+    t.tower_units,
+    ROUND(
+        t.tower_units * 100.0 / g.total_units,
+        1
+    ) AS share_pct
+FROM tower_totals t
+CROSS JOIN grand_total g;

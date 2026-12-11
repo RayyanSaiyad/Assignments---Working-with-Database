@@ -1,0 +1,28 @@
+WITH ranked_trips AS (
+    SELECT
+        trip_id,
+        distance_km,
+
+        ROW_NUMBER() OVER (
+            ORDER BY distance_km DESC, trip_id
+        ) AS row_num,
+
+        RANK() OVER (
+            ORDER BY distance_km DESC
+        ) AS rnk,
+
+        DENSE_RANK() OVER (
+            ORDER BY distance_km DESC
+        ) AS dense_rnk
+
+    FROM trips
+)
+SELECT
+    trip_id,
+    distance_km,
+    row_num,
+    rnk,
+    dense_rnk
+FROM ranked_trips
+ORDER BY distance_km DESC, trip_id
+LIMIT 15;

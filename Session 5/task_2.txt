@@ -1,0 +1,18 @@
+USE tiffin_db;
+
+# Names starting with M
+SELECT *
+FROM tiffin_orders
+WHERE customer_name LIKE 'M%';
+
+
+# Names ending with Shah
+SELECT *
+FROM tiffin_orders
+WHERE customer_name LIKE '%Shah';
+
+
+# Names starting with M and ending with Shah
+SELECT *
+FROM tiffin_orders
+WHERE customer_name LIKE 'M%Shah';

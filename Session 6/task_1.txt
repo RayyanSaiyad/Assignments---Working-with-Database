@@ -1,0 +1,18 @@
+USE tiffin_db;
+
+# Price: Lowest to highest
+SELECT order_id, customer_name, price_inr
+FROM tiffin_orders
+ORDER BY price_inr ASC;
+
+
+# Price: Highest to lowest
+SELECT order_id, customer_name, price_inr
+FROM tiffin_orders
+ORDER BY price_inr DESC;
+
+
+# Order date: Newest to oldest
+SELECT order_id, customer_name, price_inr
+FROM tiffin_orders
+ORDER BY order_date DESC;

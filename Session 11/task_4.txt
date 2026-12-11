@@ -1,0 +1,12 @@
+SELECT
+    f.flat_id,
+    f.tower,
+    (
+        SELECT SUM(m.units_kwh)
+        FROM meter_readings m
+        WHERE m.flat_id = f.flat_id
+    ) AS total_units
+FROM flats f;
+
+SELECT SUM(units_kwh) AS all_readings_total
+FROM meter_readings;

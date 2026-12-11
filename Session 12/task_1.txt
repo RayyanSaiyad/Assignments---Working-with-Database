@@ -1,0 +1,19 @@
+USE society_db;
+
+WITH flat_totals AS (
+    SELECT
+        flat_id,
+        SUM(units_kwh) AS total_units,
+        SUM(bill_inr) AS total_bill
+    FROM meter_readings
+    GROUP BY flat_id
+)
+SELECT
+    flat_id,
+    total_units,
+    total_bill
+FROM flat_totals
+WHERE total_bill > (
+    SELECT AVG(total_bill)
+    FROM flat_totals
+);

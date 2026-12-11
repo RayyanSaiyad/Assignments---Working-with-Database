@@ -1,0 +1,37 @@
+USE society_db;
+
+#Calculate yearly units for every flat
+WITH
+flat_totals AS (
+    SELECT
+        f.flat_id,
+        f.tower,
+        SUM(m.units_kwh) AS total_units
+    FROM flats f
+    INNER JOIN meter_readings m
+        ON f.flat_id = m.flat_id
+    GROUP BY f.flat_id, f.tower
+),
+
+# Calculate yearly units for every tower
+tower_totals AS (
+    SELECT
+        tower,
+        SUM(total_units) AS tower_units
+    FROM flat_totals
+    GROUP BY tower
+)
+
+SELECT
+    f.flat_id,
+    f.tower,
+    f.total_units,
+    ROUND(
+        f.total_units * 100.0 / t.tower_units,
+        1
+    ) AS flat_share_pct
+FROM flat_totals f
+INNER JOIN tower_totals t
+    ON f.tower = t.tower
+ORDER BY flat_share_pct DESC
+LIMIT 5;

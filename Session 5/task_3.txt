@@ -1,0 +1,18 @@
+# Orders with delivery time above 45 minute
+SELECT *
+FROM tiffin_orders
+WHERE delivery_minutes > 45;
+
+
+# Jain meals priced at 100 or less
+SELECT *
+FROM tiffin_orders
+WHERE meal_type = 'Jain'
+AND price_inr <= 100;
+
+
+# Bopal or Satellite orders that are not Veg
+SELECT *
+FROM tiffin_orders
+WHERE (area = 'Bopal' OR area = 'Satellite')
+AND meal_type <> 'Veg';

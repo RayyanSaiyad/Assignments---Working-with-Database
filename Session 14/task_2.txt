@@ -1,0 +1,25 @@
+USE auto_db;
+
+WITH daily AS (
+    SELECT
+        trip_date,
+        SUM(fare_inr) AS total_fare_inr
+    FROM trips
+    GROUP BY trip_date
+),
+daily_lead AS (
+    SELECT
+        trip_date,
+        total_fare_inr,
+        LEAD(total_fare_inr) OVER (
+            ORDER BY trip_date
+        ) AS next_day_fare
+    FROM daily
+)
+SELECT
+    trip_date,
+    total_fare_inr,
+    next_day_fare
+FROM daily_lead
+WHERE next_day_fare < total_fare_inr * 0.85
+ORDER BY trip_date;

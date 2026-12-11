@@ -1,0 +1,15 @@
+CREATE DATABASE tiffin_db;
+
+USE tiffin_db;
+
+CREATE TABLE tiffin_orders (
+    order_id INT PRIMARY KEY,
+    customer_name VARCHAR(60),
+    area VARCHAR(40),
+    meal_type VARCHAR(20),
+    quantity INT,
+    price_inr DECIMAL(8,2),
+    order_date DATE,
+    delivery_minutes INT,
+    rating INT
+);

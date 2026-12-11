@@ -1,0 +1,8 @@
+SELECT
+    COUNT(*) AS total_orders,
+    SUM(quantity * price_inr) AS revenue_inr,
+    ROUND(AVG(rating), 2) AS avg_rating,
+    MAX(delivery_minutes) AS slowest_delivery
+FROM tiffin_orders
+WHERE meal_type = 'Jain'
+AND order_date BETWEEN '2026-02-01' AND '2026-02-28';

@@ -1,0 +1,16 @@
+# Orders between February 1 and February 14
+# Price between 100 and 180
+
+SELECT *
+FROM tiffin_orders
+WHERE order_date BETWEEN '2026-02-01' AND '2026-02-14'
+AND price_inr BETWEEN 100 AND 180;
+
+
+# Orders from Bopal, Gota or Naroda
+# Jain or Diet meals
+
+SELECT *
+FROM tiffin_orders
+WHERE area IN ('Bopal', 'Gota', 'Naroda')
+AND meal_type IN ('Jain', 'Diet');

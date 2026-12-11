@@ -1,0 +1,8 @@
+ # Average rating, treating NULL as zero, and unrated orders
+
+SELECT
+    ROUND(AVG(rating), 2) AS avg_rating,
+    ROUND(AVG(COALESCE(rating, 0)), 2) AS avg_rating_null_as_zero,
+    SUM(CASE WHEN rating IS NULL THEN 1 ELSE 0 END) AS unrated_orders
+FROM tiffin_orders;
+
