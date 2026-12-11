@@ -1,0 +1,11 @@
+# Query 1
+# Rows count: 21
+# Columns count: 7
+SELECT * FROM products;
+
+
+# Query 2
+# Rows count: 21
+# Columns count: 3
+SELECT product_name, category, unit_price
+FROM products;

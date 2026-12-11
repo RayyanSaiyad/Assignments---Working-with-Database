@@ -1,0 +1,18 @@
+# First 5 rows
+SELECT
+    product_name AS item,
+    unit_price AS price_inr,
+    unit_price * stock_qty AS stock_value_inr
+FROM products
+LIMIT 5;
+
+/*
+This would be the output and shown only three bcoz limit is 5:
+
+item             price_inr    stock_value_inr
+Tata Salt        25.00        2500.00
+Fortune Oil      194.40       9720.00
+Aashirvaad Atta  250.00       20000.00
+Sugar            45.00        0.00
+Red Label Tea    150.00       9000.00
+*/

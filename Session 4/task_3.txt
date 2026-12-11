@@ -1,0 +1,24 @@
+# Mistake 1: Misspelled column name
+# SELECT product_nam FROM products;
+# Error: Unknown column 'product_nam' in 'field list'
+
+# Fixed query
+SELECT product_name FROM products;
+
+
+# Mistake 2: Missing comma
+# SELECT product_id product_name category FROM products;
+# Error:
+# ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'category FROM products' at line 1 
+
+# Fixed query
+SELECT product_id, product_name, category FROM products;
+
+
+# Mistake 3: Missing FROM
+# SELECT product_name WHERE product_id = 1;
+# Error:
+# ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE product_id = 1' at line 1
+
+# Fixed query
+SELECT product_name FROM products WHERE product_id = 1;

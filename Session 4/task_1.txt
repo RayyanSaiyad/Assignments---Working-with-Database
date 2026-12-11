@@ -1,0 +1,9 @@
+USE kirana_db;
+
+# Unique categories: 5 rows
+SELECT DISTINCT category
+FROM products;
+
+# Unique category and supplier_id pairs: 18 rows
+SELECT DISTINCT category, supplier_id
+FROM products;
