@@ -1,0 +1,6 @@
+batch_id,subject,student_count,avg_marks,total_fee_inr
+1,Python,4,47.6,174392
+2,SQL,6,45.1,233026
+3,ML,10,47.1,430077
+4,DL,10,47.7,488161
+5,AI,7,53.0,199991
