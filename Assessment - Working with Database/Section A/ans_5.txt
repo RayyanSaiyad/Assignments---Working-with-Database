@@ -1,0 +1,79 @@
+API Status Codes and Exception Handling
+
+When integrating a payment gateway API, different HTTP status codes require different actions.
+
+Meaning and response to each status code
+
+1. Status Code 200 — Success
+
+The request was successful.
+
+Accept the response.
+
+Process the payment information.
+
+Save the valid result.
+
+2. Status Code 401 — Unauthorized
+
+The request does not have valid authentication credentials.
+
+Check the API key or access token.
+
+Refresh the token if required.
+
+Do not continue processing until authentication is corrected.
+
+3. Status Code 429 — Too Many Requests
+
+The application has sent too many requests within a limited time.
+
+Wait before sending another request.
+
+Follow the Retry-After header if provided.
+
+Use retry delays to avoid sending repeated requests too quickly.
+
+4. Status Code 500 — Internal Server Error
+
+The problem is on the payment gateway's server.
+
+Record the error in a log.
+
+Do not treat the response as successful.
+
+Retry carefully if appropriate, and avoid duplicate payment processing.
+
+How try-except-finally prevents file corruption
+
+A try-except-finally block helps handle errors safely during file operations.
+
+file = None
+
+try:
+    file = open("payment_records.txt", "w")
+
+    file.write("Payment ID: 101\n")
+    file.write("Status: Successful\n")
+
+    raise Exception("API server error")
+
+except Exception as error:
+    print("Error:", error)
+
+finally:
+    if file is not None:
+        file.close()
+        print("File closed safely")
+
+Explanation:
+
+try: Contains the file-writing code that might produce an error.
+
+except: Handles the error instead of allowing the program to crash without handling it.
+
+finally: Runs whether an exception occurs or not, so it can close the file and release resources.
+
+Closing the file ensures that buffered data is flushed as far as possible and the file handle is released.
+
+For stronger protection against incomplete output, write to a temporary file first and replace the original file only after the complete write succeeds.

@@ -1,0 +1,62 @@
+Git Branching Strategy and Team Collaboration
+
+Git branching allows all three developers to work independently without directly affecting the main branch.
+The team should keep the main branch stable and create a separate branch for each feature or task.
+
+Steps followed by each developer
+
+Step 1: Clone the repository
+
+    git clone <repository-url>
+    cd food-delivery-project
+
+Step 2: Get the latest main branch
+
+    git checkout main
+    git pull origin main
+
+Step 3: Create a separate branch
+    Each developer creates their own branch.
+    git checkout -b feature/data-cleaning
+
+Other examples:
+    feature/reporting
+    feature/order-tracking
+
+Step 4: Write code and commit changes
+
+    git add .
+    git commit -m "Add data cleaning functionality"
+
+Step 5: Push the branch to GitHub
+
+    git push -u origin feature/data-cleaning
+
+Step 6: Create a Pull Request
+
+    Open GitHub and create a Pull Request from the feature branch into main. Explain the changes and request a review from another developer.
+
+Step 7: Review and merge
+
+    The reviewer checks the code, suggests corrections if needed, and approves the Pull Request. After approval, the changes are merged into main.
+
+Step 8: Update the local main branch
+
+    git checkout main
+    git pull origin main
+
+Example of a merge conflict
+
+    Suppose two developers modify the same line in config.py. One changes the database connection, while another changes the API configuration in the same section.
+
+Git may not know which change should be kept.
+
+Resolution:
+Open the file containing the conflict.
+Compare both developers' changes.
+Decide which changes should be kept or combine them.
+Remove Git conflict markers.
+Test the corrected code.
+Commit and push the resolution.
+
+This strategy keeps main stable while allowing all developers to work independently and merge their completed work through code review.

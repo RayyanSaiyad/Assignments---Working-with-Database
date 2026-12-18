@@ -1,0 +1,63 @@
+Regular Expressions (re module)
+
+Regular expressions are useful for finding and validating phone numbers in raw customer records.
+
+I would use Python's re module to identify phone numbers that follow the required format and extract only valid entries.
+
+Example:
+
+Suppose the company accepts Indian mobile numbers in the format of 10 digits starting with 6, 7, 8, or 9, optionally with the country code +91.
+
+import re
+
+text = """
+9876543210
++919876543210
+1234567890
+98765 43210
+8765432109
+"""
+
+pattern = r'(?<!\d)(?:\+91[\s-]?)?[6-9]\d{9}(?!\d)'
+
+valid_numbers = re.findall(pattern, text)
+
+print(valid_numbers)
+
+Output:
+
+['9876543210', '+919876543210', '8765432109']
+
+Structure of the regular expression
+
+The pattern contains the following parts:
+
+(?<!\d): Ensures that the number does not have another digit immediately before it.
+
+(?:\+91[\s-]?)?: Allows an optional Indian country code with an optional space or hyphen.
+
+[6-9]: The first mobile digit must be between 6 and 9.
+
+\d{9}: Matches the remaining nine digits.
+
+(?!\d): Ensures that no extra digit comes immediately after the number.
+
+Why use re.findall() instead of re.search()?
+
+re.findall() extracts all matching phone numbers from the complete text.
+
+re.search() returns only the first matching result.
+
+Since the company needs a complete list of valid phone numbers, re.findall() is more appropriate.
+
+Real-world formatting edge case
+
+A customer might enter a number with spaces, such as:
+
+98765 43210
+
+A simple pattern expecting exactly 10 continuous digits would reject this valid number.
+
+To handle this, we can allow spaces or hyphens in the pattern and normalize the extracted number before storing it.
+
+We should also verify the number against the company's accepted format before using it.

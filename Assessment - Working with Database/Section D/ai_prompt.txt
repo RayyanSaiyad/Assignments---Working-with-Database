@@ -1,0 +1,14 @@
+Write a simple Python program for a Food Delivery platform.
+
+Requirements:
+1. Fetch the first 5 records from https://jsonplaceholder.typicode.com/posts?_limit=5 using the requests library.
+2. Treat the records as mock restaurants and print each record's id and title.
+3. Apply tiered commission to a hardcoded list of 6 order amounts:
+   - 10% for amounts up to ₹200
+   - 15% for amounts from ₹201 to ₹500
+   - 20% for amounts above ₹500
+4. Use map() and a lambda function to calculate commission and print each original amount with its commission.
+5. Handle API failure when the status code is not 200. Print an error message and stop execution gracefully.
+6. Save the 5 fetched records to data/processed/records.json using json.dump() inside a with open() context manager, with indent=2.
+
+Keep the code beginner-friendly and easy to understand.

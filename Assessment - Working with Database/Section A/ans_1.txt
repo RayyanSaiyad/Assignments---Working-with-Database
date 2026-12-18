@@ -1,0 +1,45 @@
+Data Science Lifecycle and Generative AI
+
+To predict which restaurant zones will face peak demand between 7–9 PM, I would follow these six stages of the Data Science Lifecycle:
+
+1. Problem Definition
+    First, understand the company's problem. The goal is to predict which restaurant zones will receive the highest number of orders between 7 PM and 9 PM.
+
+    Deliverable: A clearly defined problem statement with the prediction goal and success criteria.
+
+2. Data Collection
+    Collect two years of order data from spreadsheets. Important information includes order time, restaurant zone, order quantity, delivery location, and order date.
+
+    Deliverable: A combined dataset containing historical order information.
+
+3. Data Preparation
+    Clean the collected data by removing duplicate records, handling missing values, correcting incorrect dates, and converting time and date columns into proper formats.
+
+    Deliverable: A clean and organized dataset ready for analysis.
+
+4. Exploration
+    Analyze the data to understand order patterns. For example, compare orders across different zones and identify which areas receive more orders between 7 PM and 9 PM.
+
+    Deliverable: Charts, graphs, and reports showing demand patterns and important trends.
+
+5. Modelling
+    Use a suitable machine learning model to learn from historical order patterns and predict future demand in different zones.
+
+    Deliverable: A trained prediction model that estimates peak demand for each zone.
+
+6. Evaluation
+    Test the model using data it has not seen before. Compare its predictions with actual orders to check its accuracy and identify areas where it needs improvement.
+
+    Deliverable: An evaluation report containing performance metrics and recommendations.
+
+How Generative AI can help
+
+1. Data Preparation
+    Generative AI tools can help write Python code to identify missing values, remove duplicates, and correct inconsistent data formats.
+
+    Risk: AI may generate incorrect cleaning code and accidentally remove valid records. Therefore, the analyst must review and test the code.
+
+2. Exploration
+    Generative AI can help write Python code for charts and summarize patterns found in the dataset.
+
+    Risk: AI may misunderstand the data or produce misleading conclusions. Human verification is necessary before making business decisions.
