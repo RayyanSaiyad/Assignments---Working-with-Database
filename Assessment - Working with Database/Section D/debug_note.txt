@@ -1,1 +1,0 @@
-The AI-generated code did not check the HTTP status code before calling response.json(). If the API returned an error response, the program could process invalid data or fail unexpectedly. I fixed this by checking whether the status code is 200 before reading the JSON response. I also added exception handling for network errors and invalid JSON so the program stops gracefully.
